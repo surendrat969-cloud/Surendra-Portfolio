@@ -17,7 +17,6 @@ import {
   Send,
   Sparkles,
   Sun,
-  User,
   X,
 } from 'lucide-react';
 import {
@@ -213,30 +212,25 @@ export default function App() {
               </div>
             </motion.div>
 
-            {/* Editorial Profile Image Placeholder */}
+            {/* Profile Portrait Card */}
             <motion.div
               initial={{ opacity: 1, scale: 1 }}
               animate={{ opacity: 1, scale: 1 }}
               className="lg:col-span-4 flex justify-center lg:justify-end"
             >
-              <div className="w-full max-w-[300px] aspect-[4/5] rounded-[2rem] bg-gradient-to-br from-slate-900 via-slate-800 to-accent-700 p-[1px] shadow-xl">
-                <div className="w-full h-full rounded-[calc(2rem-1px)] bg-white dark:bg-slate-900 flex flex-col items-center justify-between p-6 text-center relative overflow-hidden">
-                  <div className="absolute -top-12 -right-12 w-36 h-36 rounded-full bg-accent-500/15 blur-2xl" />
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-slate-400">
-                    Profile Photo Placeholder
-                  </span>
-                  <div className="flex flex-col items-center gap-3 my-auto">
-                    <div className="w-24 h-24 rounded-3xl bg-slate-100 dark:bg-slate-800 border-2 border-dashed border-slate-300 dark:border-slate-600 flex items-center justify-center">
-                      <User className="w-10 h-10 text-slate-400" />
-                    </div>
-                    <div>
-                      <p className="font-bold text-lg text-slate-900 dark:text-white">{PROFILE.name}</p>
-                      <p className="text-xs text-slate-500 dark:text-slate-400">CSE (AI & ML) • 2027</p>
-                    </div>
+              <div className="w-full max-w-[300px] aspect-[4/5] rounded-[2rem] bg-gradient-to-br from-slate-900 via-accent-600 to-indigo-400 p-[2px] shadow-xl">
+                <div className="relative w-full h-full rounded-[calc(2rem-2px)] overflow-hidden bg-slate-100 dark:bg-slate-900">
+                  <img
+                    src="./images/surendra-profile.jpg"
+                    alt={`${PROFILE.name} — ${PROFILE.degree} student at ${PROFILE.university}`}
+                    className="w-full h-full object-cover object-top scale-[1.03]"
+                  />
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-slate-950/85 via-slate-950/40 to-transparent px-5 pt-12 pb-4 text-left">
+                    <p className="font-bold text-lg text-white leading-tight">{PROFILE.name}</p>
+                    <p className="text-xs text-slate-200 font-medium mt-0.5">
+                      {PROFILE.degree} &bull; {PROFILE.graduation}
+                    </p>
                   </div>
-                  <p className="text-[11px] text-slate-400 leading-snug">
-                    Replace with headshot in <code className="font-mono text-accent-600 dark:text-accent-400">public/images/</code>
-                  </p>
                 </div>
               </div>
             </motion.div>

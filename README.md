@@ -15,7 +15,7 @@ Showcases **strictly three independent student/concept projects** (each deployed
 ## Preview Screenshots
 
 Stored in the [`screenshots/`](./screenshots/) directory:
-- `01-hero-desktop.png` — Hero section, profile photo placeholder & live project strip
+- `01-hero-desktop.png` — Hero section, profile portrait & live project strip
 - `02-projects-desktop.png` — Featured project cards with screenshots, Live Demo, GitHub & Case Study buttons
 - `03-mobile-view.png` — Responsive mobile layout (`390×844`)
 - `04-tablet-768x1024.png` — Responsive tablet layout (`768×1024`)
@@ -23,7 +23,7 @@ Stored in the [`screenshots/`](./screenshots/) directory:
 
 ## Website Sections & Features
 
-- **Home:** Hero headline, introduction, editorial profile photo placeholder, `View My Work` & `Contact Me` CTAs, and interactive quick-jump project strip with Live status badges.
+- **Home:** Hero headline, introduction, framed profile portrait, `View My Work` & `Contact Me` CTAs, and interactive quick-jump project strip with Live status badges.
 - **About Me:** Focus areas, career goals, and design/AI/engineering interests.
 - **Education:** B.Tech CSE (AI & ML), REVA University, Expected Graduation `2027`, **CGPA `8.1/10`**, and relevant coursework.
 - **Skills:** 7 balanced categories spanning UI/UX, Graphic Design, AI & Generative AI, Frontend, Programming, Data Visualization, and Tools.

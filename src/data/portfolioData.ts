@@ -6,7 +6,7 @@ export interface ProjectItem {
   description: string;
   repoName: string;
   githubUrl: string;
-  liveDemoUrl: string | null; // Set after deploying to Vercel or Netlify
+  liveDemoUrl: string | null; // Add verified live URLs only after successful deployment
   thumbnail: string;
   palette: { primary: string; secondary: string; label: string };
   technologies: string[];
@@ -21,11 +21,16 @@ export const PROFILE = {
   initials: 'SR',
   headline: 'Designing thoughtful digital products where UI/UX, graphic craft & AI meet.',
   subheadline:
-    'B.Tech Computer Science (AI & ML) student at REVA University, Bengaluru graduating in 2027. Building independent concept products across fintech UI/UX, data visualization, and brand identity.',
-  education: 'B.Tech in Computer Science and Engineering (AI & ML)',
-  university: 'REVA University, Bengaluru',
+    'B.Tech CSE (AI & ML) student at REVA University, Bengaluru graduating in 2027 (CGPA 8.1/10). Building independent concept products across fintech UI/UX, data visualization, and brand identity.',
+  degree: 'B.Tech CSE (AI & ML)',
+  educationFull: 'B.Tech in Computer Science and Engineering (AI & ML)',
+  university: 'REVA University',
+  location: 'Bengaluru, India',
   graduation: '2027',
+  cgpa: '8.1/10',
   email: 'surendrat969@gmail.com',
+  phone: '9390500413',
+  phoneHref: 'tel:+919390500413',
   linkedin: 'https://linkedin.com/in/surendra-reddy-a6baa23b5',
   github: 'https://github.com/surendrat969-cloud',
   interests: [
@@ -39,14 +44,15 @@ export const PROFILE = {
   ],
 };
 
+// Strictly ONLY these three independent projects are showcased.
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'finova',
     name: 'FINOVA',
-    tagline: 'Banking Mobile Application UI/UX',
+    tagline: 'Banking App UI/UX',
     category: 'UI/UX & FinTech App',
     description:
-      'A calm, mobile-first digital banking prototype with 13 interactive screens—including demo onboarding, balance privacy, card freeze controls, searchable history, receipt exports, and a validated 3-step transfer simulation.',
+      'A calm, mobile-first digital banking prototype with 13 interactive screens—including demo onboarding, balance privacy, per-card freeze controls, daily transfer limit enforcement, searchable history, receipt exports, and a validated 3-step transfer simulation.',
     repoName: 'Finova-Banking-App',
     githubUrl: 'https://github.com/surendrat969-cloud/Finova-Banking-App',
     liveDemoUrl: null,
@@ -55,16 +61,16 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'Framer Motion', 'Lucide'],
     highlights: [
       '13 mobile views with smooth bottom navigation & quick jumper',
-      'Live simulated money transfer updating balances & ledger',
-      'Interactive cashflow & spending breakdown charts',
-      'Separate UX Case Study & Documentation page',
+      'Live simulated transfers updating balances, charts & ledger',
+      'Per-card freeze state & enforced daily transfer limit slider',
+      'Separate UX Case Study & Documentation view',
     ],
     problem:
       'Many banking apps overwhelm everyday users with cluttered menus and high-anxiety transfer screens.',
     approach:
       'Paired high-trust navy surfaces with calm white cards and emerald accents, using tabular numerals and a clear Entry → Review → Success flow.',
     outcome:
-      'Independent student concept prototype ready for interactive demos and frontend deployment (no real banking services).',
+      'Completed, E2E-tested independent student concept prototype pushed to GitHub (no real banking services).',
   },
   {
     id: 'finsight',
@@ -72,7 +78,7 @@ export const PROJECTS: ProjectItem[] = [
     tagline: 'Financial Analytics Dashboard',
     category: 'UI/UX & Data Visualization',
     description:
-      'A navy-and-white SaaS analytics suite with 8 modular views covering executive KPIs, revenue channels, expense budgets, P&L income statements, searchable ledgers, performance scorecards, and CSV report exports.',
+      'A navy-and-white SaaS analytics suite with 8 modular views covering executive KPIs, revenue channels, expense budgets, P&L income statements, searchable ledgers, performance scorecards, and client-side CSV report exports.',
     repoName: 'FinSight-Financial-Dashboard',
     githubUrl: 'https://github.com/surendrat969-cloud/FinSight-Financial-Dashboard',
     liveDemoUrl: null,
@@ -80,9 +86,9 @@ export const PROJECTS: ProjectItem[] = [
     palette: { primary: '#0F172A', secondary: '#2563EB', label: 'Slate Navy + Blue' },
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'Framer Motion', 'Lucide'],
     highlights: [
-      'Global 3M / 6M / 12M date filters recalculating KPIs & charts',
-      '6 distinct Recharts visualization types (Area, Bar, Donut, Line, Composed, Horizontal)',
-      'Working client-side CSV exports for monthly reports & P&L',
+      'Global 3M / 6M / 12M date filters dynamically recalculating every KPI & chart',
+      '6 Recharts visualization types (Area, Bar, Donut, Line, Composed, Horizontal)',
+      'Working client-side CSV exports for monthly reports, ledger & P&L',
       'Separate Project Documentation module inside the dashboard',
     ],
     problem:
@@ -90,15 +96,15 @@ export const PROJECTS: ProjectItem[] = [
     approach:
       'Designed a persistent dark-navy navigation rail paired with crisp white cards, monospace tabular numbers, and progressive drill-down tables.',
     outcome:
-      'Independent student concept dashboard powered by realistic simulated FY26 sample data.',
+      'Independent student concept dashboard powered by realistic simulated FY26 demo data.',
   },
   {
     id: 'paywave',
     name: 'PAYWAVE',
-    tagline: 'FinTech Branding and Graphic Design',
+    tagline: 'FinTech Branding',
     category: 'Brand Identity & Graphic Design',
     description:
-      'A complete visual identity for a fictional modern payment brand—featuring 5 custom SVG logo marks, color tokens, typography scale, social posters, Instagram promos, contactless ads, and a launch campaign banner.',
+      'A complete visual identity for a fictional modern payment brand—featuring 5 custom SVG logo marks, usage guidelines (clearspace & do/don’t rules), color tokens, typography scale, social posters, Instagram promos, contactless ads, and launch banners.',
     repoName: 'PayWave-Fintech-Branding',
     githubUrl: 'https://github.com/surendrat969-cloud/PayWave-Fintech-Branding',
     liveDemoUrl: null,
@@ -107,9 +113,9 @@ export const PROJECTS: ProjectItem[] = [
     technologies: ['SVG', 'HTML5', 'CSS3', 'JavaScript', '3D Visual Art Direction'],
     highlights: [
       '5 downloadable vector logo variations (Primary, Dark, Stacked, Icon, Mono)',
-      'Click-to-copy color palette system & Space Grotesk / DM Sans type scale',
+      'Brand guidelines with clearspace, Do/Don’t rules & copy-HEX palette',
       'Bespoke 3D studio artwork composited into posters & launch banners',
-      'Dedicated filterable Marketing Showcase page with lightbox viewer',
+      'Filterable Marketing Showcase page with responsive mobile nav & lightbox',
     ],
     problem:
       'Generic fintech visuals blur together; a modern payment brand needs an unmistakable symbol and adaptable creative system.',
@@ -118,6 +124,15 @@ export const PROJECTS: ProjectItem[] = [
     outcome:
       'Independent student branding showcase demonstrating cohesive art direction across web, social, and card touchpoints.',
   },
+];
+
+export const EDUCATION_COURSES = [
+  'Artificial Intelligence & Machine Learning',
+  'Data Structures & Algorithms',
+  'Database Management Systems',
+  'Web Technologies & Frontend Engineering',
+  'Human-Computer Interaction Basics',
+  'Probability & Statistics',
 ];
 
 export const SKILL_GROUPS = [

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowUpRight,
+  Briefcase,
   Check,
   Copy,
   ExternalLink,
@@ -12,6 +13,7 @@ import {
   MapPin,
   Menu,
   Moon,
+  Phone,
   Send,
   Sparkles,
   Sun,
@@ -19,6 +21,7 @@ import {
   X,
 } from 'lucide-react';
 import {
+  EDUCATION_COURSES,
   PROFILE,
   PROJECTS,
   SKILL_GROUPS,
@@ -29,7 +32,9 @@ import { ProjectModal } from './components/ProjectModal';
 const NAV_LINKS = [
   { href: '#home', label: 'Home' },
   { href: '#about', label: 'About' },
+  { href: '#education', label: 'Education' },
   { href: '#skills', label: 'Skills' },
+  { href: '#experience', label: 'Experience' },
   { href: '#projects', label: 'Projects' },
   { href: '#contact', label: 'Contact' },
 ];
@@ -42,6 +47,7 @@ export default function App() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [activeProject, setActiveProject] = useState<ProjectItem | null>(null);
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [copiedPhone, setCopiedPhone] = useState(false);
 
   // Contact form state
   const [senderName, setSenderName] = useState('');
@@ -65,6 +71,12 @@ export default function App() {
     navigator.clipboard?.writeText(PROFILE.email).catch(() => {});
     setCopiedEmail(true);
     setTimeout(() => setCopiedEmail(false), 1800);
+  };
+
+  const handleCopyPhone = () => {
+    navigator.clipboard?.writeText(PROFILE.phone).catch(() => {});
+    setCopiedPhone(true);
+    setTimeout(() => setCopiedPhone(false), 1800);
   };
 
   const handleContactSubmit = (e: React.FormEvent) => {
@@ -192,11 +204,11 @@ export default function App() {
               <div className="flex flex-wrap items-center gap-5 pt-2 text-xs text-slate-500 dark:text-slate-400">
                 <span className="inline-flex items-center gap-1.5">
                   <GraduationCap className="w-4 h-4 text-accent-500" />
-                  REVA University • Class of {PROFILE.graduation}
+                  {PROFILE.university} • Class of {PROFILE.graduation} • CGPA {PROFILE.cgpa}
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <MapPin className="w-4 h-4 text-accent-500" />
-                  Bengaluru, India
+                  {PROFILE.location}
                 </span>
               </div>
             </motion.div>
@@ -267,27 +279,21 @@ export default function App() {
 
             <div className="lg:col-span-8 space-y-6">
               <p className="text-base text-slate-600 dark:text-slate-300 leading-relaxed">
-                I am Surendra Reddy, an undergraduate student pursuing B.Tech in Computer Science and Engineering (AI & ML) at REVA University, Bengaluru (graduating in 2027). I enjoy sitting at the intersection of product design and frontend engineering—turning complex workflows into clean, accessible interfaces and cohesive visual identities.
+                I am {PROFILE.name}, an undergraduate student pursuing {PROFILE.educationFull} at {PROFILE.university}, Bengaluru (graduating in {PROFILE.graduation}, CGPA {PROFILE.cgpa}). I enjoy sitting at the intersection of product design and frontend engineering—turning complex workflows into clean, accessible interfaces and cohesive visual identities.
               </p>
 
               <div className="grid sm:grid-cols-2 gap-4">
                 <div className="rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
-                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Education</p>
-                  <h3 className="text-base font-bold text-slate-900 dark:text-white mb-1">
-                    {PROFILE.education}
-                  </h3>
-                  <p className="text-sm text-slate-600 dark:text-slate-400">
-                    {PROFILE.university}
-                  </p>
-                  <p className="text-xs font-mono text-accent-600 dark:text-accent-400 mt-2">
-                    Expected Graduation: {PROFILE.graduation}
+                  <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Focus Areas</p>
+                  <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                    FinTech UI/UX, SaaS data visualization, vector brand identity systems, and responsive React + TypeScript engineering.
                   </p>
                 </div>
 
                 <div className="rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm">
                   <p className="text-xs font-mono uppercase tracking-wider text-slate-400 mb-2">Career Goals</p>
                   <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
-                    Seeking UI/UX, Product Design, or Frontend internships where I can contribute to real user problems, strengthen my design-engineering craft, and explore practical Generative AI interfaces.
+                    Seeking UI/UX, Product Design, or Frontend internships where I can solve real user problems, strengthen my design-engineering craft, and explore practical Generative AI interfaces.
                   </p>
                 </div>
               </div>
@@ -311,12 +317,68 @@ export default function App() {
           </div>
         </section>
 
-        {/* SKILLS */}
-        <section id="skills" className="border-y border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-slate-900/30">
+        {/* EDUCATION */}
+        <section id="education" className="border-y border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-slate-900/30">
           <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20">
             <div className="mb-10 max-w-2xl">
               <span className="text-xs font-mono uppercase tracking-widest text-accent-600 dark:text-accent-400">
-                02 / Capabilities
+                02 / Education
+              </span>
+              <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
+                Academic Background
+              </h2>
+            </div>
+
+            <div className="rounded-[2rem] p-7 sm:p-9 bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 shadow-sm grid lg:grid-cols-12 gap-8 items-start">
+              <div className="lg:col-span-7 space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-accent-50 dark:bg-accent-600/15 text-accent-700 dark:text-accent-400 text-xs font-mono font-semibold">
+                  <GraduationCap className="w-4 h-4" /> Undergraduate • Class of {PROFILE.graduation}
+                </div>
+                <h3 className="text-2xl font-bold text-slate-900 dark:text-white">
+                  {PROFILE.degree}
+                </h3>
+                <p className="text-base text-slate-600 dark:text-slate-300">
+                  {PROFILE.university}, Bengaluru
+                </p>
+                <p className="text-xs font-semibold uppercase tracking-wider text-slate-400 pt-3">
+                  Relevant Focus & Coursework
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {EDUCATION_COURSES.map((course) => (
+                    <span
+                      key={course}
+                      className="px-3 py-1.5 rounded-xl text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                    >
+                      {course}
+                    </span>
+                  ))}
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 grid grid-cols-2 gap-4">
+                <div className="rounded-2xl p-5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">CGPA</p>
+                  <p className="text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
+                    {PROFILE.cgpa}
+                  </p>
+                </div>
+                <div className="rounded-2xl p-5 bg-slate-50 dark:bg-slate-800/70 border border-slate-200/80 dark:border-slate-700">
+                  <p className="text-[11px] font-mono uppercase tracking-wider text-slate-400 mb-1">Graduation</p>
+                  <p className="text-3xl font-bold text-slate-900 dark:text-white tabular-nums">
+                    {PROFILE.graduation}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* SKILLS */}
+        <section id="skills">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20">
+            <div className="mb-10 max-w-2xl">
+              <span className="text-xs font-mono uppercase tracking-widest text-accent-600 dark:text-accent-400">
+                03 / Capabilities
               </span>
               <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
                 Skills & Toolkit
@@ -353,22 +415,64 @@ export default function App() {
           </div>
         </section>
 
+        {/* INTERNSHIP EXPERIENCE */}
+        <section id="experience" className="border-y border-slate-200/70 dark:border-slate-800/70 bg-white/60 dark:bg-slate-900/30">
+          <div className="max-w-6xl mx-auto px-5 sm:px-8 py-20">
+            <div className="mb-10 max-w-2xl">
+              <span className="text-xs font-mono uppercase tracking-widest text-accent-600 dark:text-accent-400">
+                04 / Internship Experience
+              </span>
+              <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
+                Experience & Readiness
+              </h2>
+            </div>
+
+            <div className="rounded-[2rem] p-7 sm:p-9 bg-white dark:bg-slate-900 border border-dashed border-accent-400/60 dark:border-accent-500/40 shadow-sm grid lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-8 space-y-3">
+                <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 text-xs font-mono font-semibold">
+                  <Briefcase className="w-3.5 h-3.5" /> Open to First Internship • 2026–2027
+                </div>
+                <h3 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                  Actively seeking UI/UX, Product Design, or Frontend internships.
+                </h3>
+                <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                  I have not yet held a formal corporate internship. To build hands-on experience in design thinking, component architecture, data visualization, and brand systems, I independently designed, built, tested, and documented the three concept projects below — Finova, FinSight, and PayWave.
+                </p>
+              </div>
+              <div className="lg:col-span-4 flex flex-col gap-3">
+                <a
+                  href="#contact"
+                  className="w-full py-3 px-5 rounded-xl bg-accent-600 hover:bg-accent-700 text-white text-sm font-bold text-center transition"
+                >
+                  Discuss an Internship
+                </a>
+                <a
+                  href="#projects"
+                  className="w-full py-3 px-5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-sm font-bold text-center hover:border-accent-500 transition"
+                >
+                  Explore Concept Work
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* PROJECTS */}
         <section id="projects" className="max-w-6xl mx-auto px-5 sm:px-8 py-20">
           <div className="flex flex-wrap items-end justify-between gap-4 mb-10">
             <div className="max-w-2xl">
               <span className="text-xs font-mono uppercase tracking-widest text-accent-600 dark:text-accent-400">
-                03 / Selected Work
+                05 / My Projects
               </span>
               <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
                 Three Independent Concept Projects
               </h2>
               <p className="text-sm text-slate-600 dark:text-slate-400 mt-2">
-                Each project lives in its own standalone repository with a distinct visual identity, source code, documentation, and screenshots.
+                Finova, FinSight, and PayWave — each hosted in its own standalone repository with distinct visual identities, source code, documentation, and screenshots.
               </p>
             </div>
             <span className="text-[11px] font-mono px-3 py-1.5 rounded-full bg-amber-50 dark:bg-amber-500/10 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-500/30">
-              All projects are student / concept work
+              Student / concept projects only
             </span>
           </div>
 
@@ -461,7 +565,7 @@ export default function App() {
             <div className="lg:col-span-5 space-y-6">
               <div>
                 <span className="text-xs font-mono uppercase tracking-widest text-accent-600 dark:text-accent-400">
-                  04 / Contact
+                  06 / Contact
                 </span>
                 <h2 className="text-3xl font-bold text-slate-900 dark:text-white mt-2">
                   Let&apos;s connect for design & frontend opportunities.
@@ -485,6 +589,22 @@ export default function App() {
                     className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition"
                   >
                     {copiedEmail ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between gap-2 p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+                  <a href={PROFILE.phoneHref} className="flex items-center gap-3 min-w-0">
+                    <Phone className="w-5 h-5 text-accent-500 shrink-0" />
+                    <span className="text-sm font-semibold text-slate-900 dark:text-white tabular-nums">
+                      +91 {PROFILE.phone}
+                    </span>
+                  </a>
+                  <button
+                    onClick={handleCopyPhone}
+                    aria-label="Copy phone number"
+                    className="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-500 transition"
+                  >
+                    {copiedPhone ? <Check className="w-4 h-4 text-emerald-500" /> : <Copy className="w-4 h-4" />}
                   </button>
                 </div>
 

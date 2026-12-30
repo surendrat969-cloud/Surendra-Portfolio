@@ -1,29 +1,34 @@
 # Surendra Reddy — Personal Portfolio Website
 
+**Live Portfolio:** https://surendra-portfolio-teal.vercel.app/
+
 Personal UI/UX, graphic design, and frontend engineering portfolio for **Surendra Reddy** — B.Tech CSE (AI & ML), **REVA University, Bengaluru** (Class of 2027, CGPA **8.1/10**).
 
-Showcases **exactly three independent student/concept projects** (each in its own separate GitHub repository):
-1. **[Finova-Banking-App](https://github.com/surendrat969-cloud/Finova-Banking-App)** — Banking App UI/UX
-2. **[FinSight-Financial-Dashboard](https://github.com/surendrat969-cloud/FinSight-Financial-Dashboard)** — Financial Analytics Dashboard
-3. **[PayWave-Fintech-Branding](https://github.com/surendrat969-cloud/PayWave-Fintech-Branding)** — FinTech Branding
+Showcases **strictly three independent student/concept projects** (each deployed live on Vercel and hosted in its own GitHub repository):
+
+| Project | Live Demo | GitHub Repository |
+| :--- | :--- | :--- |
+| **Finova — Banking App UI/UX** | https://finova-banking-app.vercel.app/ | https://github.com/surendrat969-cloud/Finova-Banking-App |
+| **FinSight — Financial Analytics Dashboard** | https://fin-sight-financial-dashboard.vercel.app/ | https://github.com/surendrat969-cloud/FinSight-Financial-Dashboard |
+| **PayWave — FinTech Branding** | https://paywave-fintech-branding.vercel.app/ | https://github.com/surendrat969-cloud/PayWave-Fintech-Branding |
 
 ## Preview Screenshots
 
 Stored in the [`screenshots/`](./screenshots/) directory:
-- `01-hero-desktop.png` — Hero section & profile photo placeholder
-- `02-projects-desktop.png` — Three featured project cards with real build thumbnails
+- `01-hero-desktop.png` — Hero section, profile photo placeholder & live project strip
+- `02-projects-desktop.png` — Featured project cards with screenshots, Live Demo, GitHub & Case Study buttons
 - `03-mobile-view.png` — Responsive mobile layout (`390×844`)
 - `04-tablet-768x1024.png` — Responsive tablet layout (`768×1024`)
 - `05-full-page.png` — Full vertical walkthrough (Home → About → Education → Skills → Internship Experience → Projects → Contact)
 
 ## Website Sections & Features
 
-- **Home:** Hero headline, introduction, editorial profile photo placeholder, `View My Work` & `Contact Me` CTAs, and quick project preview strip.
+- **Home:** Hero headline, introduction, editorial profile photo placeholder, `View My Work` & `Contact Me` CTAs, and interactive quick-jump project strip with Live status badges.
 - **About Me:** Focus areas, career goals, and design/AI/engineering interests.
 - **Education:** B.Tech CSE (AI & ML), REVA University, Expected Graduation `2027`, **CGPA `8.1/10`**, and relevant coursework.
 - **Skills:** 7 balanced categories spanning UI/UX, Graphic Design, AI & Generative AI, Frontend, Programming, Data Visualization, and Tools.
-- **Internship Experience:** Honest internship-readiness section noting active search for first corporate internship (no fabricated employers).
-- **My Projects:** Interactive case-study modal with palette chips, problem/approach/status cards, deliverable highlights, real thumbnails (`public/images/`), and direct GitHub links. *(Live Demo buttons stay hidden until verified deployment URLs are added to `src/data/portfolioData.ts`.)*
+- **Internship Experience:** Honest internship-readiness section highlighting active search for first corporate internship (no fabricated employers).
+- **My Projects:** Alternating modern project cards with hover elevation, subtle image zoom, live badges, **Live Demo** buttons, **GitHub** buttons, and interactive **Case Study** modal. Showcases **only** Finova, FinSight, and PayWave.
 - **Contact:** Email (`surendrat969@gmail.com`) and Phone (`+91 9390500413`) with click-to-copy buttons, LinkedIn, GitHub, and validated `mailto:` draft composer.
 - **Dark / Light Theme Toggle** persisted in `localStorage` and responsive mobile menu.
 
@@ -51,10 +56,9 @@ npm run build
 npm run preview
 ```
 
-## Free Deployment (Vercel or Netlify)
+## Deployment (Vercel)
 
-- **Vercel:** Import `Surendra-Portfolio`, preset `Vite`, build `npm run build`, output `dist` (`vercel.json` included).
-- **Netlify:** Connect repo — `netlify.toml` handles build, publish directory, and SPA redirects.
+Connected to GitHub repository `https://github.com/surendrat969-cloud/Surendra-Portfolio` and auto-deployed on Vercel at https://surendra-portfolio-teal.vercel.app/. `vercel.json` is pre-configured for SPA rewrites.
 
 ## Contact
 

@@ -6,7 +6,7 @@ export interface ProjectItem {
   description: string;
   repoName: string;
   githubUrl: string;
-  liveDemoUrl: string | null; // Add verified live URLs only after successful deployment
+  liveDemoUrl: string;
   thumbnail: string;
   palette: { primary: string; secondary: string; label: string };
   technologies: string[];
@@ -33,6 +33,7 @@ export const PROFILE = {
   phoneHref: 'tel:+919390500413',
   linkedin: 'https://linkedin.com/in/surendra-reddy-a6baa23b5',
   github: 'https://github.com/surendrat969-cloud',
+  livePortfolioUrl: 'https://surendra-portfolio-teal.vercel.app/',
   interests: [
     'UI/UX Design',
     'Product Design',
@@ -48,14 +49,14 @@ export const PROFILE = {
 export const PROJECTS: ProjectItem[] = [
   {
     id: 'finova',
-    name: 'FINOVA',
+    name: 'Finova',
     tagline: 'Banking App UI/UX',
     category: 'UI/UX & FinTech App',
     description:
-      'A calm, mobile-first digital banking prototype with 13 interactive screens—including demo onboarding, balance privacy, per-card freeze controls, daily transfer limit enforcement, searchable history, receipt exports, and a validated 3-step transfer simulation.',
+      'A modern banking application UI/UX concept featuring account dashboards, transactions, money transfers, card management and responsive screens.',
     repoName: 'Finova-Banking-App',
     githubUrl: 'https://github.com/surendrat969-cloud/Finova-Banking-App',
-    liveDemoUrl: null,
+    liveDemoUrl: 'https://finova-banking-app.vercel.app/',
     thumbnail: './images/finova-thumb.png',
     palette: { primary: '#0B1F3A', secondary: '#10B981', label: 'Navy + Emerald' },
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'Framer Motion', 'Lucide'],
@@ -70,18 +71,18 @@ export const PROJECTS: ProjectItem[] = [
     approach:
       'Paired high-trust navy surfaces with calm white cards and emerald accents, using tabular numerals and a clear Entry → Review → Success flow.',
     outcome:
-      'Completed, E2E-tested independent student concept prototype pushed to GitHub (no real banking services).',
+      'Deployed live on Vercel as an independent student concept prototype (no real banking services).',
   },
   {
     id: 'finsight',
-    name: 'FINSIGHT',
+    name: 'FinSight',
     tagline: 'Financial Analytics Dashboard',
     category: 'UI/UX & Data Visualization',
     description:
-      'A navy-and-white SaaS analytics suite with 8 modular views covering executive KPIs, revenue channels, expense budgets, P&L income statements, searchable ledgers, performance scorecards, and client-side CSV report exports.',
+      'An interactive financial analytics dashboard featuring revenue, expenses, profit metrics, charts and financial insights.',
     repoName: 'FinSight-Financial-Dashboard',
     githubUrl: 'https://github.com/surendrat969-cloud/FinSight-Financial-Dashboard',
-    liveDemoUrl: null,
+    liveDemoUrl: 'https://fin-sight-financial-dashboard.vercel.app/',
     thumbnail: './images/finsight-thumb.png',
     palette: { primary: '#0F172A', secondary: '#2563EB', label: 'Slate Navy + Blue' },
     technologies: ['React', 'TypeScript', 'Vite', 'Tailwind CSS', 'Recharts', 'Framer Motion', 'Lucide'],
@@ -96,18 +97,18 @@ export const PROJECTS: ProjectItem[] = [
     approach:
       'Designed a persistent dark-navy navigation rail paired with crisp white cards, monospace tabular numbers, and progressive drill-down tables.',
     outcome:
-      'Independent student concept dashboard powered by realistic simulated FY26 demo data.',
+      'Deployed live on Vercel with realistic simulated FY26 demo data.',
   },
   {
     id: 'paywave',
-    name: 'PAYWAVE',
+    name: 'PayWave',
     tagline: 'FinTech Branding',
     category: 'Brand Identity & Graphic Design',
     description:
-      'A complete visual identity for a fictional modern payment brand—featuring 5 custom SVG logo marks, usage guidelines (clearspace & do/don’t rules), color tokens, typography scale, social posters, Instagram promos, contactless ads, and launch banners.',
+      'A fintech branding project featuring logo design, brand identity, typography, color systems and promotional creatives.',
     repoName: 'PayWave-Fintech-Branding',
     githubUrl: 'https://github.com/surendrat969-cloud/PayWave-Fintech-Branding',
-    liveDemoUrl: null,
+    liveDemoUrl: 'https://paywave-fintech-branding.vercel.app/',
     thumbnail: './images/paywave-thumb.png',
     palette: { primary: '#2B59FF', secondary: '#00D4FF', label: 'Electric Cobalt + Cyan' },
     technologies: ['SVG', 'HTML5', 'CSS3', 'JavaScript', '3D Visual Art Direction'],
@@ -122,7 +123,7 @@ export const PROJECTS: ProjectItem[] = [
     approach:
       'Built a dynamic dual-wave pulse emblem anchored by Electric Cobalt, Cyan Pulse, Obsidian Ink, and a Coral Spark confirmation dot.',
     outcome:
-      'Independent student branding showcase demonstrating cohesive art direction across web, social, and card touchpoints.',
+      'Deployed live on Vercel as a complete student branding showcase.',
   },
 ];
 

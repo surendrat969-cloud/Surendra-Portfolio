@@ -107,27 +107,21 @@ export const ProjectModal: React.FC<ModalProps> = ({ project, onClose }) => {
 
           <div className="flex flex-wrap items-center gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
             <a
+              href={project.liveDemoUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-5 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-700 text-white text-xs font-bold inline-flex items-center gap-2 transition shadow-sm"
+            >
+              <ExternalLink className="w-4 h-4" /> Live Demo
+            </a>
+            <a
               href={project.githubUrl}
               target="_blank"
-              rel="noreferrer"
+              rel="noopener noreferrer"
               className="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold inline-flex items-center gap-2 hover:opacity-90 transition"
             >
               <Github className="w-4 h-4" /> GitHub Repo ({project.repoName})
             </a>
-            {project.liveDemoUrl ? (
-              <a
-                href={project.liveDemoUrl}
-                target="_blank"
-                rel="noreferrer"
-                className="px-4 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-700 text-white text-xs font-bold inline-flex items-center gap-2 transition"
-              >
-                <ExternalLink className="w-4 h-4" /> Live Demo
-              </a>
-            ) : (
-              <span className="px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-xs font-medium">
-                Live demo URL ready to connect after deployment
-              </span>
-            )}
           </div>
         </div>
       </motion.div>

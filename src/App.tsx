@@ -246,20 +246,23 @@ export default function App() {
           <div className="max-w-6xl mx-auto px-5 sm:px-8 pb-12">
             <div className="grid md:grid-cols-3 gap-4">
               {PROJECTS.map((p) => (
-                <button
-                  key={p.id}
-                  onClick={() => setActiveProject(p)}
-                  className="text-left p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 hover:border-accent-500 transition flex items-center justify-between gap-3 group shadow-sm"
-                >
-                  <div className="min-w-0">
-                    <div className="flex items-center gap-2 mb-0.5">
-                      <span className="w-2.5 h-2.5 rounded-full" style={{ background: p.palette.secondary }} />
-                      <span className="text-xs font-mono font-bold text-slate-900 dark:text-white">{p.name}</span>
+                  <button
+                    key={p.id}
+                    onClick={() => setActiveProject(p)}
+                    className="text-left p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 hover:border-accent-500 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200 flex items-center justify-between gap-3 group shadow-sm"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2 mb-0.5">
+                        <span className="w-2.5 h-2.5 rounded-full shrink-0" style={{ background: p.palette.secondary }} />
+                        <span className="text-xs font-mono font-bold text-slate-900 dark:text-white">{p.name}</span>
+                        <span className="text-[10px] font-mono px-1.5 py-0.5 rounded bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300">
+                          Live
+                        </span>
+                      </div>
+                      <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{p.tagline}</p>
                     </div>
-                    <p className="text-[11px] text-slate-500 dark:text-slate-400 truncate">{p.tagline}</p>
-                  </div>
-                  <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-accent-500 shrink-0 transition" />
-                </button>
+                    <ArrowUpRight className="w-4 h-4 text-slate-400 group-hover:text-accent-500 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 shrink-0 transition" />
+                  </button>
               ))}
             </div>
           </div>
@@ -477,40 +480,50 @@ export default function App() {
           </div>
 
           <div className="space-y-8">
-            {PROJECTS.map((project) => (
+            {PROJECTS.map((project, idx) => (
               <article
                 key={project.id}
-                className="rounded-[2rem] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-sm hover:shadow-lg transition grid lg:grid-cols-12"
+                className="group rounded-[2rem] bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800 hover:border-accent-400/70 dark:hover:border-accent-500/50 overflow-hidden shadow-sm hover:shadow-xl hover:-translate-y-1 transition-all duration-300 grid lg:grid-cols-12"
               >
                 {/* Thumbnail */}
                 <button
                   onClick={() => setActiveProject(project)}
-                  aria-label={`Inspect ${project.name}`}
-                  className="lg:col-span-6 relative bg-slate-900 min-h-[260px] lg:min-h-[340px] overflow-hidden group text-left"
+                  aria-label={`Inspect ${project.name} details`}
+                  className={`lg:col-span-6 relative bg-slate-900 min-h-[260px] lg:min-h-[360px] overflow-hidden text-left ${
+                    idx === 1 ? 'lg:order-2' : ''
+                  }`}
                 >
                   <img
                     src={project.thumbnail}
                     alt={`${project.name} — ${project.tagline}`}
-                    className="w-full h-full object-cover object-top group-hover:scale-[1.03] transition duration-500"
+                    className="w-full h-full object-cover object-top group-hover:scale-[1.04] transition-transform duration-500 ease-out"
                   />
+                  <div className="absolute inset-0 bg-gradient-to-t from-slate-950/35 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
                   <div className="absolute top-4 left-4 inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/75 backdrop-blur-sm text-white text-[11px] font-mono">
                     <span className="w-2.5 h-2.5 rounded-full" style={{ background: project.palette.secondary }} />
                     {project.palette.label}
                   </div>
+                  <div className="absolute top-4 right-4 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/90 backdrop-blur-sm text-white text-[10px] font-mono font-bold uppercase tracking-wider shadow-sm">
+                    <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
+                    Live
+                  </div>
                 </button>
 
                 {/* Info */}
-                <div className="lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-6">
+                <div
+                  className={`lg:col-span-6 p-7 sm:p-9 flex flex-col justify-between gap-6 ${
+                    idx === 1 ? 'lg:order-1' : ''
+                  }`}
+                >
                   <div className="space-y-3">
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-accent-600 dark:text-accent-400">
-                      {project.category}
-                    </span>
-                    <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
-                      {project.name}
+                    <div className="flex items-center justify-between gap-2">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-accent-600 dark:text-accent-400">
+                        0{idx + 1} • {project.category}
+                      </span>
+                    </div>
+                    <h3 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white tracking-tight">
+                      {project.name} — {project.tagline}
                     </h3>
-                    <p className="text-sm font-medium text-slate-500 dark:text-slate-400">
-                      {project.tagline}
-                    </p>
                     <p className="text-sm text-slate-600 dark:text-slate-300 leading-relaxed pt-1">
                       {project.description}
                     </p>
@@ -519,7 +532,7 @@ export default function App() {
                       {project.technologies.map((tech) => (
                         <span
                           key={tech}
-                          className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300"
+                          className="px-2.5 py-1 rounded-lg text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200/70 dark:border-slate-700/70"
                         >
                           {tech}
                         </span>
@@ -527,31 +540,29 @@ export default function App() {
                     </div>
                   </div>
 
-                  <div className="flex flex-wrap items-center gap-2.5 pt-3 border-t border-slate-100 dark:border-slate-800">
-                    <button
-                      onClick={() => setActiveProject(project)}
-                      className="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90 transition"
+                  <div className="flex flex-wrap items-center gap-2.5 pt-4 border-t border-slate-100 dark:border-slate-800">
+                    <a
+                      href={project.liveDemoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-accent-600 hover:bg-accent-700 text-white text-xs font-bold inline-flex items-center gap-1.5 shadow-sm hover:shadow-md transition"
                     >
-                      View Project <ArrowUpRight className="w-3.5 h-3.5" />
-                    </button>
+                      <ExternalLink className="w-3.5 h-3.5" /> Live Demo
+                    </a>
                     <a
                       href={project.githubUrl}
                       target="_blank"
-                      rel="noreferrer"
-                      className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 hover:border-accent-500 transition"
+                      rel="noopener noreferrer"
+                      className="px-4 py-2.5 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-900 text-xs font-bold inline-flex items-center gap-1.5 hover:opacity-90 transition"
                     >
                       <Github className="w-3.5 h-3.5" /> GitHub
                     </a>
-                    {project.liveDemoUrl && (
-                      <a
-                        href={project.liveDemoUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        className="px-4 py-2.5 rounded-xl bg-accent-600 text-white text-xs font-bold inline-flex items-center gap-1.5 hover:bg-accent-700 transition"
-                      >
-                        <ExternalLink className="w-3.5 h-3.5" /> Live Demo
-                      </a>
-                    )}
+                    <button
+                      onClick={() => setActiveProject(project)}
+                      className="px-4 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-200 text-xs font-bold inline-flex items-center gap-1.5 hover:border-accent-500 hover:text-accent-600 dark:hover:text-accent-400 transition"
+                    >
+                      Case Study <ArrowUpRight className="w-3.5 h-3.5" />
+                    </button>
                   </div>
                 </div>
               </article>
@@ -608,24 +619,24 @@ export default function App() {
                   </button>
                 </div>
 
-                <a
-                  href={PROFILE.linkedin}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-accent-500 transition"
-                >
+                  <a
+                    href={PROFILE.linkedin}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-accent-500 transition"
+                  >
                   <span className="flex items-center gap-3 text-sm font-semibold text-slate-900 dark:text-white">
                     <Linkedin className="w-5 h-5 text-accent-500" /> LinkedIn Profile
                   </span>
                   <ArrowUpRight className="w-4 h-4 text-slate-400" />
                 </a>
 
-                <a
-                  href={PROFILE.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  className="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-accent-500 transition"
-                >
+                  <a
+                    href={PROFILE.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-accent-500 transition"
+                  >
                   <span className="flex items-center gap-3 text-sm font-semibold text-slate-900 dark:text-white">
                     <Github className="w-5 h-5 text-accent-500" /> GitHub (surendrat969-cloud)
                   </span>
